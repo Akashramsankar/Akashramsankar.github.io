@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
+<title>Ash Solves · Free daily word puzzles</title>
+<meta name="description" content="Six free daily word puzzles: Typeset, Pathword, Cascade, Fulcrum, Currents and Tumbler. No app, no sign-up. New puzzles every midnight." />
+<meta property="og:title" content="Ash Solves · Free daily word puzzles" />
+<meta property="og:description" content="Six free daily word puzzles. No app, no sign-up. New puzzles every midnight." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://akashramsankar.github.io/" />
+<meta property="og:image" content="https://akashramsankar.github.io/TypeSet/icons/icon-512.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23b07d12'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-weight='800' font-size='40' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E" />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("ashsolvesTheme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* THEME: shared with the games (copied from Currents) */
+    --paper:#f6f3ec; --card:#ffffff;
+    --ink:#1b1916; --ink-soft:#3d3a35; --ink-muted:#6f6a62;
+    --rule:#dcd7cc; --rule-strong:#a39d92;
+    --surface-2:#f1ede4;
+    --accent:#2f5d8a; --accent-ink:#244a6e; --accent-soft:rgba(47,93,138,.1);
+    --hover:rgba(27,25,22,.06);
+    --good:#4c9a72; --good-soft:rgba(76,154,114,.12);
+    --gold:#b07d12; --gold-soft:rgba(176,125,18,.12);
+    --btn-bg:#1b1916; --btn-ink:#f6f3ec; --btn-hover:#3d3a35;
+    --font-display:"Fraunces","Iowan Old Style","Times New Roman",serif;
+    --font-ui:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+    --radius:10px;
+    --shadow-hero:0 10px 34px rgba(27,25,22,.10), 0 0 0 1px rgba(27,25,22,.03);
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#171512; --card:#1f1d19;
+    --ink:#f1ede5; --ink-soft:#d4cfc5; --ink-muted:#a39d92;
+    --rule:#343028; --rule-strong:#5b554b;
+    --surface-2:#26231e;
+    --accent:#7fa7d0; --accent-ink:#9dbde0; --accent-soft:rgba(127,167,208,.16);
+    --hover:rgba(255,255,255,.08);
+    --good:#5fae84; --good-soft:rgba(95,174,132,.16);
+    --gold:#d1a032; --gold-soft:rgba(209,160,50,.16);
+    --btn-bg:#f1ede5; --btn-ink:#171512; --btn-hover:#dcd7cd;
+    --shadow-hero:0 14px 44px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --paper:#171512; --card:#1f1d19;
+      --ink:#f1ede5; --ink-soft:#d4cfc5; --ink-muted:#a39d92;
+      --rule:#343028; --rule-strong:#5b554b;
+      --surface-2:#26231e;
+      --accent:#7fa7d0; --accent-ink:#9dbde0; --accent-soft:rgba(127,167,208,.16);
+      --hover:rgba(255,255,255,.08);
+      --good:#5fae84; --good-soft:rgba(95,174,132,.16);
+      --gold:#d1a032; --gold-soft:rgba(209,160,50,.16);
+      --btn-bg:#f1ede5; --btn-ink:#171512; --btn-hover:#dcd7cd;
+      --shadow-hero:0 14px 44px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.04);
+    }
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; min-height:100%;}
+  body{
+    font-family:var(--font-ui); font-variant-numeric:tabular-nums;
+    background:var(--paper); color:var(--ink);
+    display:flex; flex-direction:column; align-items:center;
+    min-height:100vh; padding:0 16px calc(28px + env(safe-area-inset-bottom,0px));
+    border-top:4px solid var(--accent);
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{width:100%; max-width:440px;}
+
+  /* ===== masthead (same as the games) ===== */
+  header{
+    margin-top:env(safe-area-inset-top,0px); text-align:center;
+    border-bottom:1px solid var(--rule); padding:50px 0 14px; position:relative;
+  }
+  h1{margin:0; font-family:var(--font-display); font-size:2.7rem; letter-spacing:-.025em; font-weight:800; line-height:1;}
+  .sub{display:inline-block; font-size:.7rem; color:var(--ink-muted); letter-spacing:.12em; margin-top:10px; text-transform:uppercase; font-weight:600;}
+  .theme-btn{
+    position:absolute; top:8px; right:-6px; background:transparent; color:var(--ink); border:none;
+    width:38px; height:38px; border-radius:999px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .theme-btn:hover{background:var(--surface-2);}
+  .theme-btn svg{width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+  .theme-btn .ico-moon{display:none;}
+  :root[data-theme="dark"] .theme-btn .ico-sun{display:none;}
+  :root[data-theme="dark"] .theme-btn .ico-moon{display:inline-block;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme-btn .ico-sun{display:none;}
+    :root:not([data-theme="light"]) .theme-btn .ico-moon{display:inline-block;}
+  }
+
+  .pitch{text-align:center; margin:18px 0 16px; font-size:.95rem; line-height:1.45; color:var(--ink-soft);}
+  .pitch b{color:var(--ink);}
+
+  /* ===== featured game: the one thing to tap ===== */
+  .hero{
+    background:var(--card); border:1.5px solid var(--accent); border-radius:14px;
+    padding:18px 18px 16px; box-shadow:var(--shadow-hero);
+  }
+  .hero-top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;}
+  .label{font-size:.66rem; letter-spacing:.12em; color:var(--ink-muted); text-transform:uppercase; font-weight:700;}
+  .label.accent{color:var(--accent-ink);}
+  .tag{font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; font-weight:800; padding:4px 8px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent-ink); white-space:nowrap;}
+  .tag.good{background:var(--good-soft); color:var(--good);}
+  .hero-head{display:flex; align-items:center; gap:14px;}
+  .mark{flex:0 0 44px; width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+    border-radius:var(--radius); background:var(--accent-soft); color:var(--accent-ink);}
+  .mark svg{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+  .hero .mark{flex-basis:56px; width:56px; height:56px;}
+  .hero .mark svg{width:30px; height:30px;}
+  .hero h2{margin:0; font-family:var(--font-display); font-size:1.75rem; font-weight:800; letter-spacing:-.02em; line-height:1.05;}
+  .hero .num{margin-top:4px; font-size:.78rem; font-weight:600; color:var(--ink-muted);}
+  .hero p{margin:12px 0 16px; font-size:1rem; line-height:1.45; color:var(--ink-soft);}
+  .cta{
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:54px;
+    background:var(--btn-bg); color:var(--btn-ink); text-decoration:none; border-radius:999px;
+    font-weight:800; font-size:1.05rem; letter-spacing:.01em; transition:background .15s, transform .15s;
+  }
+  .cta:hover{background:var(--btn-hover);}
+  .cta:active{transform:scale(.985);}
+  .cta svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
+  .assure{display:flex; justify-content:center; gap:14px; margin-top:11px; font-size:.74rem; color:var(--ink-muted); font-weight:600;}
+  .assure span{display:inline-flex; align-items:center; gap:5px;}
+  .assure svg{width:13px; height:13px; stroke:var(--good); fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;}
+
+  /* ===== today's progress (returning players only) ===== */
+  .progress{display:none; align-items:center; justify-content:space-between; gap:12px; margin:14px 2px 0;
+    font-size:.8rem; font-weight:600; color:var(--ink-muted);}
+  .progress.on{display:flex;}
+  .dots{display:flex; gap:5px;}
+  .dots i{width:10px; height:10px; border-radius:50%; background:var(--rule);}
+  .dots i.done{background:var(--good);}
+
+  /* ===== the other games (same cards as the games' "More games") ===== */
+  .section{margin:26px 2px 10px; display:flex; justify-content:space-between; align-items:baseline;}
+  .game-card{display:flex; align-items:center; gap:14px; width:100%; padding:14px 16px; margin-bottom:10px;
+    background:var(--card); border:1px solid var(--rule); border-radius:var(--radius);
+    color:var(--ink); text-decoration:none; transition:border-color .15s, background .15s, transform .15s;}
+  .game-card:hover{border-color:var(--ink); transform:translateY(-1px);}
+  .game-card:active{background:var(--hover);}
+  .gc-body{flex:1; min-width:0;}
+  .gc-title{display:block; font-family:var(--font-display); font-weight:800; font-size:1.08rem; line-height:1.2; margin-bottom:3px;}
+  .gc-desc{display:block; font-size:.8rem; color:var(--ink-muted); line-height:1.35;}
+  .gc-side{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:4px; text-align:right;}
+  .gc-play{display:inline-flex; align-items:center; gap:2px; font-size:.8rem; font-weight:800; color:var(--accent-ink); white-space:nowrap;}
+  .gc-play svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
+  .gc-done{font-size:.74rem; font-weight:800; color:var(--good); white-space:nowrap;}
+  .gc-streak{font-size:.7rem; font-weight:700; color:var(--gold); white-space:nowrap;}
+
+  footer{margin-top:22px; text-align:center; font-size:.78rem; color:var(--ink-muted); line-height:1.7;}
+  footer .next b{color:var(--ink); font-weight:700;}
+  footer .ig{display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:8px 14px; border-radius:999px;
+    border:1px solid var(--rule); text-decoration:none; color:var(--ink); font-weight:700;}
+  footer .ig:hover{border-color:var(--ink);}
+  footer .ig svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
+
+  @media (max-width:360px){ h1{font-size:2.3rem;} .hero h2{font-size:1.5rem;} .assure{gap:10px; font-size:.7rem;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <h1>Ash Solves</h1>
+    <div class="sub" id="dateLine">Daily word puzzles</div>
+  </header>
+
+  <p class="pitch"><b>Six free word puzzles, new every day.</b><br />Play in your browser. No app, no sign-up.</p>
+
+  <main>
+    <section class="hero" id="hero" aria-label="Today's featured puzzle"></section>
+    <div class="progress" id="progress"><span id="progressText"></span><span class="dots" id="dots"></span></div>
+
+    <div class="section"><span class="label">More daily puzzles</span></div>
+    <div id="list"></div>
+  </main>
+
+  <footer>
+    <div class="next" id="next">New puzzles every midnight</div>
+    <a class="ig" href="https://www.instagram.com/ashsolves/" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+      Watch the solves @ashsolves
+    </a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DAY = 86400000;
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  var ymd = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  var read = function (k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+  var raw = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  // Same day maths as each game, so "#N" and "solved today" match what the game shows.
+  var dayFrom = function (y, m, d) { return Math.floor((new Date() - new Date(y, m, d)) / DAY); };
+  var dayUTC = function (y, m, d) {
+    var n = new Date();
+    return Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(y, m, d)) / DAY);
+  };
+  // Typeset, Currents, Cascade and Fulcrum share one stats shape: {currentStreak, lastWonDay}.
+  var fromStats = function (key, day) {
+    var s = read(key) || {};
+    var last = typeof s.lastWonDay === "number" ? s.lastWonDay : -999;
+    return { solved: last === day, streak: last >= day - 1 ? (s.currentStreak || 0) : 0 };
+  };
+  var today = new Date(), yest = new Date(Date.now() - DAY);
+
+  var ICON = {
+    typeset: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+    pathword: '<circle cx="12" cy="5" r="2.5"/><path d="M3 12h6.5M14.5 12H21"/><path d="M3 19h18"/>',
+    cascade: '<path d="M9 7a3 3 0 0 1 6 0"/><path d="M6.5 9h11l2 11h-15z"/>',
+    fulcrum: '<path d="M3 10h18"/><path d="M12 11l4 8H8z"/><rect x="4" y="5" width="4" height="5" rx="1"/>',
+    currents: '<path d="M3 12c3-4 6-4 9 0s6 4 9 0"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0"/><path d="M3 7c3-4 6-4 9 0s6 4 9 0"/>',
+    tumbler: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/>'
+  };
+
+  // Ordered by how many people play each one.
+  var GAMES = [
+    { id: "typeset", name: "Typeset", url: "/TypeSet/",
+      short: "Fill the page so every row and column is a word.",
+      long: "Drag letter blocks into the press until every row and every column reads as a word.",
+      state: function () { var d = dayFrom(2026, 8, 14); return Object.assign({ num: d + 1 }, fromStats("typeset_stats", d)); } },
+    { id: "pathword", name: "Pathword", url: "/pathword/",
+      short: "Drop a marble through shelves of letters to find the hidden word.",
+      long: "Drop a marble through six shelves of letters. Wrong tiles tip the shelf toward the hidden word.",
+      state: function () {
+        var solved = raw("pathwordSolved-" + ymd(today)) === "true";
+        var alive = solved || raw("pathwordSolved-" + ymd(yest)) === "true";
+        var s = read("pathwordUserStats_v2") || {};
+        return { solved: solved, streak: alive ? (s.streak || 0) : 0 };
+      } },
+    { id: "cascade", name: "Cascade", url: "/Cascade/",
+      short: "Vowels rise, consonants sink. Spell words to drop the weights.",
+      long: "Vowels rise, consonants sink. Spell words to lighten the columns and drop all three weights.",
+      state: function () { var d = dayFrom(2026, 9, 27); return Object.assign({ num: d + 1 }, fromStats("cascade_stats", d)); } },
+    { id: "fulcrum", name: "Fulcrum", url: "/fulcrum/",
+      short: "Build words and place them on a tipped beam to level it.",
+      long: "Build 3–5 letter words and place them on a tipped beam. Spend heavy letters wisely to level it.",
+      state: function () { var d = dayUTC(2026, 10, 24); return Object.assign({ num: d + 1 }, fromStats("fulcrum_stats", d)); } },
+    { id: "currents", name: "Currents", url: "/currents/",
+      short: "Slide the grid until the answer's letters link into one circuit.",
+      long: "Slide the rows and columns until the answer's letters link up into one unbroken circuit.",
+      state: function () { var d = dayFrom(2026, 5, 14); return Object.assign({ num: d + 1 }, fromStats("currents_stats", d)); } },
+    { id: "tumbler", name: "Tumbler", url: "/Tumbler/",
+      short: "Crack the daily 4-letter code in 6 tries.",
+      long: "Crack the daily 4-letter code in 6 attempts. Follow the arrows and outsmart the vault.",
+      state: function () {
+        var t = read("tumblerGame_" + ymd(today));
+        var solved = !!(t && (t.cashWon > 0 || t.won));
+        var alive = !!t || !!read("tumblerGame_" + ymd(yest));
+        var s = read("tumblerStats") || {};
+        return { solved: solved, streak: alive ? (s.currentStreak || 0) : 0 };
+      } }
+  ];
+  GAMES.forEach(function (g) { try { g.st = g.state(); } catch (e) { g.st = { solved: false, streak: 0 }; } });
+
+  // The bio link can say which game the latest video was about: /?g=pathword
+  var q = new URLSearchParams(location.search);
+  var want = (q.get("g") || q.get("from") || "").toLowerCase();
+  var fromVideo = GAMES.some(function (g) { return g.id === want; });
+  var featured = GAMES.filter(function (g) { return g.id === want; })[0]
+    // returning player who already solved the default: lead with the first game they haven't done
+    || GAMES.filter(function (g) { return !g.st.solved; })[0] || GAMES[0];
+  if (fromVideo && featured.st.solved) {
+    var next = GAMES.filter(function (g) { return !g.st.solved; })[0];
+    if (next) featured = next;
+  }
+
+  var svg = function (id) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[id] + "</svg>"; };
+  var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  var f = featured, fs = f.st;
+  var tag = fs.solved ? '<span class="tag good">Solved today ✓</span>'
+          : (fromVideo && f.id === want) ? '<span class="tag">From the video</span>'
+          : fs.streak ? '<span class="tag">🔥 ' + fs.streak + "-day streak</span>" : "";
+  document.getElementById("hero").innerHTML =
+    '<div class="hero-top"><span class="label accent">Today’s puzzle</span>' + tag + "</div>" +
+    '<div class="hero-head"><span class="mark">' + svg(f.id) + "</span><div>" +
+      "<h2>" + f.name + "</h2>" +
+      '<div class="num">' + (f.st.num ? "#" + f.st.num + " · " : "") + today.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" }) + "</div>" +
+    "</div></div>" +
+    "<p>" + f.long + "</p>" +
+    '<a class="cta" href="' + f.url + '">' + (fs.solved ? "See today’s result" : "Play today’s " + f.name) + arrow + "</a>" +
+    '<div class="assure"><span>' + tick + "Free</span><span>" + tick + "No sign-up</span><span>" + tick + "A few minutes</span></div>";
+
+  document.getElementById("list").innerHTML = GAMES.filter(function (g) { return g !== f; }).map(function (g) {
+    var s = g.st;
+    var side = s.solved ? '<span class="gc-done">Solved ✓</span>'
+             : '<span class="gc-play">' + (s.num ? "#" + s.num : "Play") + chev + "</span>";
+    if (s.streak) side += '<span class="gc-streak">🔥 ' + s.streak + "</span>";
+    return '<a class="game-card" href="' + g.url + '"><span class="mark">' + svg(g.id) + "</span>" +
+      '<span class="gc-body"><span class="gc-title">' + g.name + '</span><span class="gc-desc">' + g.short + "</span></span>" +
+      '<span class="gc-side">' + side + "</span></a>";
+  }).join("");
+
+  // Today's progress, only once someone has played something.
+  var done = GAMES.filter(function (g) { return g.st.solved; }).length;
+  var anyPlay = done || GAMES.some(function (g) { return g.st.streak; });
+  if (anyPlay) {
+    document.getElementById("progressText").textContent = done === GAMES.length
+      ? "All six solved today. See you tomorrow!" : "Today: " + done + " of " + GAMES.length + " solved";
+    document.getElementById("dots").innerHTML = GAMES.map(function (g) { return '<i class="' + (g.st.solved ? "done" : "") + '"></i>'; }).join("");
+    document.getElementById("progress").classList.add("on");
+  }
+
+  // Countdown to the next set of puzzles (local midnight, same as the games).
+  var nextEl = document.getElementById("next");
+  var tickClock = function () {
+    var n = new Date(), mid = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+    var mins = Math.max(0, Math.ceil((mid - n) / 60000)), h = Math.floor(mins / 60), m = mins % 60;
+    nextEl.innerHTML = "New puzzles in <b>" + (h ? h + "h " : "") + m + "m</b>";
+  };
+  tickClock(); setInterval(tickClock, 30000);
+
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var root = document.documentElement, cur = root.getAttribute("data-theme");
+    if (!cur) cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var nx = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nx);
+    try { localStorage.setItem("ashsolvesTheme", nx); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
