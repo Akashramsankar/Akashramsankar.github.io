@@ -100,13 +100,44 @@
   .tag{display:inline-flex; align-items:center; gap:4px; font-size:.82rem; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap;
     background:var(--g); color:var(--k-ink); border:2px solid var(--k-ink);}
   .hero-head{display:flex; align-items:center; gap:14px;}
-  .mark{flex:none; width:46px; height:46px; display:flex; align-items:center; justify-content:center;
-    border:2px solid var(--k-ink); border-radius:12px; background:var(--g); color:var(--k-ink);
-    font-weight:800; font-size:1.3rem; box-shadow:2px 2px 0 var(--shadow);}
-  .hero .mark{width:64px; height:64px; border-width:2.5px; border-radius:16px; font-size:2rem; box-shadow:3px 3px 0 var(--shadow);}
+  /* A game's mark: its icon tile (the same drawing as its favicon and app icon) */
+  .mark{flex:none; width:46px; height:46px; display:block; overflow:hidden;
+    border:2px solid var(--k-ink); border-radius:12px; background:var(--g); box-shadow:2px 2px 0 var(--shadow);}
+  .mark svg{display:block; width:100%; height:100%;}
+  .hero .mark{width:58px; height:58px; border-width:2.5px; border-radius:15px; box-shadow:3px 3px 0 var(--shadow);}
   .hero h2{margin:0; font-size:2.35rem; font-weight:800; letter-spacing:-.025em; line-height:1;}
   .hero .num{margin-top:6px; font-family:var(--font-label); font-weight:700; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted);}
   .hero p{margin:0; font-size:1rem; line-height:1.4; color:var(--ink);}
+  .hero-diff{font-size:.9rem; font-weight:700; white-space:nowrap;}
+
+  /* The intro block's teaser: the same little preview each game opens with */
+  .hero-body{display:flex; align-items:center; gap:18px;}
+  .hero-body p{flex:1; min-width:0;}
+  .hero-body.stack{flex-direction:column; align-items:stretch; gap:14px;}
+  .teaser{flex:none; display:flex; justify-content:center;}
+  .t-dials{display:flex; justify-content:center; gap:14px; padding:4px 0;}
+  .t-dials i{width:56px; height:56px; display:flex; align-items:center; justify-content:center; border-radius:50%;
+    border:2.5px solid var(--rule); background:var(--card); box-shadow:0 3px 0 var(--rule); font-style:normal;
+    font-weight:800; font-size:1.5rem; color:var(--ink-faint);}
+  .t-press, .t-well{display:grid; grid-template-columns:repeat(5,1fr); gap:4px; width:112px;}
+  .t-press i{aspect-ratio:1; border-radius:5px; background:var(--surface-2); border:1.5px solid var(--rule-faint);}
+  .t-press i.fe{background:repeating-linear-gradient(135deg,#17140F 0 2px,#3B362E 2px 5px); border-color:var(--rule);}
+  .t-well i{aspect-ratio:1; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--rule); border-radius:5px;
+    background:var(--card); font-style:normal; font-weight:800; font-size:.7rem;}
+  .t-well i.v{background:var(--gt); color:var(--k-ink);}
+  .t-well i.st{background:repeating-linear-gradient(135deg,#8C8578 0 3px,#A39C8F 3px 7px);}
+  .t-well i.wt{background:var(--ink);}
+  .t-beam{color:var(--ink);}
+  .t-slots{display:flex; align-items:flex-end; justify-content:center; gap:12px; flex-wrap:nowrap;}
+  .t-slots .w{display:inline-flex; gap:4px;}
+  .t-slots i{width:18px; height:26px; border-bottom:3px solid var(--ink);}
+  .t-slots .n{font-weight:700; align-self:center; color:var(--ink-muted);}
+  .t-path{flex-direction:column; align-items:center; gap:6px; padding:2px 0;}
+  .t-path .pw-marble{width:22px; height:22px; box-sizing:border-box; border-radius:50%; border:2.5px solid var(--k-ink); align-self:flex-start;
+    margin-left:calc(50% - 128px); background:radial-gradient(circle at 35% 35%, #FFFDF8 0 18%, var(--g) 22%);}
+  .t-path .pw-slots{display:flex; gap:7px;}
+  .t-path .pw-slots i{width:36px; height:40px; box-sizing:border-box; border:2px dashed var(--rule-faint); border-radius:9px;}
+  .t-path .pw-rail{width:262px; height:5px; border-radius:3px; background:var(--rule);}
   .cta{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:56px;
     background:var(--g); color:var(--k-ink); text-decoration:none; border:2.5px solid var(--k-ink); border-radius:999px;
     font-weight:800; font-size:1.15rem; box-shadow:4px 4px 0 var(--k-ink); transition:transform .08s ease, box-shadow .08s ease;}
@@ -150,7 +181,12 @@
   footer .ig:active{transform:translate(3px,3px); box-shadow:none;}
   footer .ig svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round;}
 
-  @media (max-width:360px){ .hero h2{font-size:1.9rem;} .hero .mark{width:54px; height:54px;} }
+  @media (max-width:360px){
+    .hero h2{font-size:1.9rem;} .hero .mark{width:50px; height:50px;}
+    .t-dials{gap:10px;} .t-dials i{width:48px; height:48px;}
+    .t-path .pw-slots{gap:5px;} .t-path .pw-slots i{width:32px; height:36px;} .t-path .pw-rail{width:222px;}
+    .t-path .pw-marble{margin-left:calc(50% - 108px);}
+  }
 </style>
 </head>
 <body>
@@ -206,29 +242,59 @@
   };
   var today = new Date(), yest = new Date(Date.now() - DAY);
 
+  // Each game’s icon motif (same drawing as its favicon and app icon), in a 52x52 tile.
+  var MARKS = {
+    tumbler: '<path d="M16.5 24V17.5a9.5 9.5 0 0 1 19 0V24" fill="none" stroke="#17140F" stroke-width="4.4" stroke-linecap="round"/><rect x="9" y="22.5" width="34" height="24" rx="4.5" fill="#FFFDF8" stroke="#17140F" stroke-width="3"/><circle cx="26" cy="32" r="3.6" fill="#17140F"/><path d="M24.4 33.5h3.2l.9 7.3h-5z" fill="#17140F"/>',
+    typeset: '<rect x="6.9" y="6.9" width="11" height="11" rx="2.2" fill="#FFFDF8" stroke="#17140F" stroke-width="2.4"/><rect x="20.5" y="6.9" width="11" height="11" rx="2.2" fill="#FFFDF8" stroke="#17140F" stroke-width="2.4"/><rect x="34.1" y="6.9" width="11" height="11" rx="2.2" fill="#17140F" stroke="#17140F" stroke-width="2.4"/><rect x="6.9" y="20.5" width="11" height="11" rx="2.2" fill="#FFFDF8" stroke="#17140F" stroke-width="2.4"/><rect x="20.5" y="20.5" width="11" height="11" rx="2.2" fill="#FFFDF8" stroke="#17140F" stroke-width="2.4"/><rect x="34.1" y="20.5" width="11" height="11" rx="2.2" fill="#FFFDF8" stroke="#17140F" stroke-width="2.4"/><rect x="6.9" y="34.1" width="11" height="11" rx="2.2" fill="#17140F" stroke="#17140F" stroke-width="2.4"/><rect x="20.5" y="34.1" width="11" height="11" rx="2.2" fill="#FFFDF8" stroke="#17140F" stroke-width="2.4"/><rect x="34.1" y="34.1" width="11" height="11" rx="2.2" fill="#FFFDF8" stroke="#17140F" stroke-width="2.4"/>',
+    currents: '<path d="M14 14H38V38H14" fill="none" stroke="#17140F" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 14H38V38H14" fill="none" stroke="#FFC83D" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="7.5" y="7.5" width="13" height="13" rx="3" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="31.5" y="7.5" width="13" height="13" rx="3" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="31.5" y="31.5" width="13" height="13" rx="3" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="7.5" y="31.5" width="13" height="13" rx="3" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/>',
+    cascade: '<rect x="8" y="7" width="13" height="13" rx="2.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="27" y="15" width="13" height="13" rx="2.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><circle cx="26" cy="33" r="3.4" fill="none" stroke="#17140F" stroke-width="2.6"/><path d="M16.5 36h19l3.2 10.5H13.3z" fill="#17140F" stroke="#17140F" stroke-width="2" stroke-linejoin="round"/>',
+    fulcrum: '<g transform="rotate(-14 26 26)"><rect x="5" y="25" width="42" height="4.8" rx="2.4" fill="#17140F"/><rect x="8.5" y="12.5" width="12.5" height="12.5" rx="2.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="32" y="17" width="8" height="8" rx="2" fill="#17140F"/></g><path d="M26 30.5L35 46H17z" fill="#FFFDF8" stroke="#17140F" stroke-width="2.8" stroke-linejoin="round"/>',
+    pathword: '<path d="M21 17V31H36V43" fill="none" stroke="#17140F" stroke-width="2.2" stroke-dasharray="2.4 3" stroke-linecap="round"/><path d="M6 26H14.5M27.5 26H46M6 38H29.5M42.5 38H46" stroke="#17140F" stroke-width="4.6" stroke-linecap="round"/><circle cx="21" cy="11" r="6.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.8"/>'
+  };
+
+  // Each game's intro block, as it opens on the game's own Today screen.
+  var press = function () {
+    var fe = [6, 8, 16, 18], h = "";
+    for (var i = 0; i < 25; i++) h += fe.indexOf(i) >= 0 ? '<i class="fe"></i>' : "<i></i>";
+    return '<div class="teaser t-press">' + h + "</div>";
+  };
+  var INTRO = {
+    tumbler: { title: "Today’s vault", diff: "6 tries", stack: true,
+      teaser: '<div class="teaser t-dials"><i>?</i><i>?</i><i>?</i><i>?</i></div>' },
+    typeset: { title: "Today’s page", diff: "5×5 press", teaser: press() },
+    currents: { title: "Today’s clue", diff: "One circuit", stack: true,
+      teaser: '<div class="teaser t-slots"><span class="w"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="w"><i></i><i></i><i></i><i></i></span><span class="n">(6, 4)</span></div>' },
+    cascade: { title: "Today’s board", diff: "3 weights",
+      teaser: '<div class="teaser t-well"><i>D</i><i class="v">E</i><i>S</i><i>L</i><i class="v">A</i><i class="v">O</i><i>R</i><i class="st"></i><i class="v">I</i><i>N</i><i>S</i><i class="v">E</i><i>R</i><i>T</i><i class="v">E</i><i class="wt"></i><i>L</i><i class="wt"></i><i>C</i><i class="wt"></i></div>' },
+    fulcrum: { title: "Today’s beam", diff: "Level it",
+      teaser: '<svg class="teaser t-beam" width="126" height="86" viewBox="0 0 126 86" aria-hidden="true"><g transform="rotate(-12 63 44)"><rect x="4" y="40" width="118" height="8" rx="4" fill="currentColor"/><rect x="10" y="15" width="24" height="24" rx="5" style="fill:var(--card)" stroke="currentColor" stroke-width="2"/><rect x="40" y="19" width="20" height="20" rx="5" style="fill:var(--card)" stroke="currentColor" stroke-width="2"/></g><polygon points="63,48 80,80 46,80" style="fill:var(--g)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>' },
+    pathword: { title: "Today’s word", diff: "6 shelves", stack: true,
+      teaser: '<div class="teaser t-path"><i class="pw-marble"></i><span class="pw-slots"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="pw-rail"></i></div>' }
+  };
+
   // Ordered by how many people play each one.
   var GAMES = [
-    { id: "typeset", name: "Typeset", color: "#FFC83D", url: "/TypeSet/",
+    { id: "typeset", name: "Typeset", color: "#FFC83D", tint: "#FFF0C2", url: "/TypeSet/",
       short: "Fill the page so every row and column is a word.",
       long: "Drag letter blocks into the press until every row and every column reads as a word.",
       state: function () { var d = dayFrom(2026, 8, 14); return Object.assign({ num: d + 1 }, fromStats("typeset_stats", d)); } },
-    { id: "pathword", name: "Pathword", color: "#A78BFA", url: "/pathword/",
+    { id: "pathword", name: "Pathword", color: "#A78BFA", tint: "#EAE2FF", url: "/pathword/",
       short: "Drop a marble through shelves of letters to find the hidden word.",
       long: "Drop a marble through six shelves of letters. Wrong tiles tip the shelf toward the hidden word.",
       state: function () { var d = dayFrom(2026, 10, 11); return Object.assign({ num: d + 1 }, fromStats("pathword_stats_v1", d)); } },
-    { id: "cascade", name: "Cascade", color: "#2EC4B6", url: "/Cascade/",
+    { id: "cascade", name: "Cascade", color: "#2EC4B6", tint: "#CFF2EC", url: "/Cascade/",
       short: "Vowels rise, consonants sink. Spell words to drop the weights.",
       long: "Vowels rise, consonants sink. Spell words to lighten the columns and drop all three weights.",
       state: function () { var d = dayFrom(2026, 9, 27); return Object.assign({ num: d + 1 }, fromStats("cascade_stats", d)); } },
-    { id: "fulcrum", name: "Fulcrum", color: "#B8E04A", url: "/fulcrum/",
+    { id: "fulcrum", name: "Fulcrum", color: "#B8E04A", tint: "#E9F6C8", url: "/fulcrum/",
       short: "Build words and place them on a tipped beam to level it.",
       long: "Build 3–5 letter words and place them on a tipped beam. Spend heavy letters wisely to level it.",
       state: function () { var d = dayUTC(2026, 10, 24); return Object.assign({ num: d + 1 }, fromStats("fulcrum_stats", d)); } },
-    { id: "currents", name: "Currents", color: "#6E9BFF", url: "/currents/",
+    { id: "currents", name: "Currents", color: "#6E9BFF", tint: "#DDE7FF", url: "/currents/",
       short: "Slide the grid until the answer's letters link into one circuit.",
       long: "Slide the rows and columns until the answer's letters link up into one unbroken circuit.",
       state: function () { var d = dayFrom(2026, 5, 14); return Object.assign({ num: d + 1 }, fromStats("currents_stats", d)); } },
-    { id: "tumbler", name: "Tumbler", color: "#FF7AB6", url: "/Tumbler/",
+    { id: "tumbler", name: "Tumbler", color: "#FF7AB6", tint: "#FFE0EE", url: "/Tumbler/",
       short: "Crack the daily 4-letter code in 6 tries.",
       long: "Crack the daily 4-letter code in 6 attempts. Follow the arrows and outsmart the vault.",
       state: function () {
@@ -253,8 +319,8 @@
     if (next) featured = next;
   }
 
-  var mark = function (g) { return '<span class="mark" aria-hidden="true">' + g.name.charAt(0) + "</span>"; };
-  var gvar = function (g) { return ' style="--g:' + g.color + '"'; };
+  var mark = function (g) { return '<span class="mark" aria-hidden="true"><svg viewBox="0 0 52 52">' + MARKS[g.id] + "</svg></span>"; };
+  var gvar = function (g) { return ' style="--g:' + g.color + ";--gt:" + g.tint + '"'; };
   var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var chev = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   var tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -264,15 +330,21 @@
   var tag = fs.solved ? '<span class="tag">Solved ✓</span>'
           : (fromVideo && f.id === want) ? '<span class="tag">From the video</span>'
           : fs.streak ? '<span class="tag">' + flame + fs.streak + "-day streak</span>" : "";
+  // The featured game's intro block, as the game itself opens: number and date,
+  // the game, today's teaser, then Play.
+  var intro = INTRO[f.id];
   var hero = document.getElementById("hero");
   hero.style.setProperty("--g", f.color);
+  hero.style.setProperty("--gt", f.tint);
   hero.innerHTML =
-    '<div class="hero-top"><span class="chip">Today’s puzzle</span>' + tag + "</div>" +
+    '<div class="hero-top"><span class="chip">' + (f.st.num ? "No. " + f.st.num + " · " : "") +
+      today.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + "</span>" +
+      (tag || '<span class="hero-diff">' + intro.diff + "</span>") + "</div>" +
     '<div class="hero-head">' + mark(f) + "<div>" +
       "<h2>" + f.name + "</h2>" +
-      '<div class="num">' + (f.st.num ? "#" + f.st.num + " · " : "") + today.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + "</div>" +
+      '<div class="num">' + intro.title + "</div>" +
     "</div></div>" +
-    "<p>" + f.long + "</p>" +
+    '<div class="hero-body' + (intro.stack ? " stack" : "") + '">' + intro.teaser + "<p>" + f.long + "</p></div>" +
     '<a class="cta" href="' + f.url + '">' + (fs.solved ? "See today’s result" : "Play today’s " + f.name) + arrow + "</a>" +
     '<div class="assure"><span>' + tick + "Free</span><span>" + tick + "No sign-up</span><span>" + tick + "A few minutes</span></div>";
 
