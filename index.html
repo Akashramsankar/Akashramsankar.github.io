@@ -473,6 +473,21 @@
     return '<span class="dots" aria-hidden="true">' + h + "</span>";
   };
   var pts = function (c) { return c.total + " pts"; };
+  // Today's board, once loaded: the player's rank and how many are on it.
+  var today_rows = null;
+  var myRank = function () {
+    if (!today_rows) return null;
+    var me = WG.pid();
+    for (var i = 0; i < today_rows.length; i++) if (today_rows[i].pid === me) return today_rows[i];
+    return null;
+  };
+  var crowd = function () {
+    var n = today_rows ? today_rows.length : 0;
+    return n ? " <b>" + n + " player" + (n === 1 ? " is" : "s are") + "</b> on it already." : "";
+  };
+  function loadToday() {
+    return WG.fetchBoard(WG.today()).then(function (rows) { today_rows = rows; renderReport(); }, noop);
+  }
 
   function renderReport() {
     var el = $("report");
@@ -480,10 +495,12 @@
     var c = WG.card(), name = WG.getName(), extra = "", status;
     if (!c.qualified) {
       status = c.done
-        ? "<span><b>" + c.done + " of " + WG.qualify + " today.</b> Play " + c.need + " more to make today’s overall leaderboard.</span>"
-        : "<span>Play any <b>" + WG.qualify + " puzzles</b> today to get a grade and a spot on the overall leaderboard.</span>";
+        ? "<span><b>" + c.done + " of " + WG.qualify + " today.</b> Play " + c.need + " more to make today’s overall leaderboard." + crowd() + "</span>"
+        : "<span>Play any <b>" + WG.qualify + " puzzles</b> today to get a grade and a spot on the overall leaderboard." + crowd() + "</span>";
     } else if (name) {
-      status = "<span><b>You’re on today’s overall leaderboard.</b> " + pts(c) +
+      var mine = myRank();
+      status = "<span><b>" + (mine ? "You’re #" + mine.rank + " of " + today_rows.length + " on today’s overall leaderboard."
+                                   : "You’re on today’s overall leaderboard.") + "</b> " + pts(c) +
         (c.done < GAMES.length ? ", and every puzzle you add raises it." : ". All six done!") + "</span>";
     } else {
       status = "<span><b>You made today’s overall leaderboard!</b> Pick a name to take your spot.</span>";
@@ -600,6 +617,7 @@
     var btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Saving…";
     renderReport();
     WG.sync().then(function () {
+      loadToday();
       openBoard(0);
     }, function () {
       if ($("boardSheet").classList.contains("show")) renderBoardYou();
@@ -613,14 +631,14 @@
 
   renderReport();
   if (WG) {
-    // a qualified card with a name posts (or grows) its entry on every visit
-    WG.sync().catch(noop);
+    // a qualified card with a name posts (or grows) its entry on every visit, then the rank shows
+    WG.sync().catch(noop).then(loadToday);
     // back from a game's tab: show what was just played
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) return;
       var active = document.activeElement;
       if (active && active.closest && active.closest(".name-form")) return;   // don't wipe a name being typed
-      renderReport(); WG.sync().catch(noop);
+      renderReport(); WG.sync().catch(noop).then(loadToday);
     });
     if (location.hash === "#board") openBoard(0);
   }
