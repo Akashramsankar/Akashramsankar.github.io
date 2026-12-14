@@ -184,6 +184,10 @@
   .btn:active{transform:translate(3px,3px); box-shadow:none;}
   .btn.primary{background:#FFC83D; color:var(--k-ink); border-color:var(--k-ink);}
   .btn.slim{flex:0 0 auto;}
+  .rc-actions .btn{min-width:0;}
+  .rc-actions .btn > span{overflow:hidden; text-overflow:ellipsis;}
+  /* narrow phones: Share drops to its icon so both buttons fit the card */
+  @media (max-width:440px){ .rc-actions .btn.slim{width:48px; padding:0;} .rc-actions .btn.slim > span{display:none;} }
   .btn svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round;}
   .name-form{display:flex; gap:8px;}
   .name-form input{flex:1; min-width:0; height:48px; padding:0 14px; border:2px solid var(--rule); border-radius:12px;
@@ -520,8 +524,8 @@
           '<span class="rc-grade">' + (r.done ? r.grade : "Play") + "</span></a></li>";
       }).join("") + "</ol>" : "") +
       '<div class="rc-status">' + pipsFor(c) + status + "</div>" + extra +
-      '<div class="rc-actions"><button class="btn primary" type="button" data-board>Overall leaderboard</button>' +
-        (c.done ? '<button class="btn slim" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button>' : "") +
+      '<div class="rc-actions"><button class="btn primary" type="button" data-board><span>Overall leaderboard</span></button>' +
+        (c.done ? '<button class="btn slim" type="button" data-share aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>' : "") +
       "</div>";
   }
 
