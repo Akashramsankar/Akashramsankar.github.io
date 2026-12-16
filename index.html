@@ -11,7 +11,11 @@
 <meta property="og:description" content="Six word puzzles, forged fresh every day. Play three to make the overall leaderboard." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://akashramsankar.github.io/" />
-<meta property="og:image" content="https://akashramsankar.github.io/TypeSet/icons/icon-512.png" />
+<meta property="og:image" content="https://akashramsankar.github.io/share.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Wordsmithy: six free daily word puzzles. Build your skyline." />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='%23FFFDF8' stroke='%2317140F' stroke-width='5'/%3E%3Crect x='12' y='14' width='12' height='16' rx='3' fill='%23FFC83D'/%3E%3Crect x='26' y='14' width='12' height='16' rx='3' fill='%23A78BFA'/%3E%3Crect x='40' y='14' width='12' height='16' rx='3' fill='%232EC4B6'/%3E%3Crect x='12' y='34' width='12' height='16' rx='3' fill='%23B8E04A'/%3E%3Crect x='26' y='34' width='12' height='16' rx='3' fill='%236E9BFF'/%3E%3Crect x='40' y='34' width='12' height='16' rx='3' fill='%23FF7AB6'/%3E%3C/svg%3E" />
 <script>
   (function () {
@@ -149,6 +153,23 @@
   .assure span{display:inline-flex; align-items:center; gap:5px;}
   .assure svg{width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
 
+  /* ===== a friend's challenge (opened from their shared link) ===== */
+  .duel{background:var(--card); border:2.5px solid var(--rule); border-radius:18px; box-shadow:5px 5px 0 var(--shadow);
+    padding:18px; display:flex; flex-direction:column; gap:14px;}
+  .duel[hidden]{display:none;}
+  .duel h2{margin:5px 0 0; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; line-height:1.15; overflow-wrap:anywhere;}
+  .duel p{margin:0; font-size:.95rem; line-height:1.4; color:var(--ink-soft);}
+  .duel-sides{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .duel-sides .label{display:block; margin-bottom:7px; text-align:center;}
+
+  /* The skyline: a tower per game, drawn with the same squares that get shared */
+  .sky{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); width:100%; max-width:190px; margin:0 auto; text-align:center;}
+  .sky i{font-style:normal; font-size:clamp(15px,var(--sq,26px),30px); line-height:1.16;}
+  .sky a{display:flex; justify-content:center; padding:7px 0 4px;}
+  .sky .mark{width:24px; height:24px; border-width:1.5px; border-radius:7px; box-shadow:none;}
+  .duel-sides .sky{--sq:20px; max-width:150px;}
+  .duel-sides .sky .mark{width:20px; height:20px; border-radius:6px;}
+
   /* ===== today's report card ===== */
   .report{background:var(--card); border:2.5px solid var(--rule); border-radius:18px; box-shadow:5px 5px 0 var(--shadow);
     padding:18px 18px 16px; display:flex; flex-direction:column; gap:14px; scroll-margin-top:16px;}
@@ -186,8 +207,8 @@
   .btn.slim{flex:0 0 auto;}
   .rc-actions .btn{min-width:0;}
   .rc-actions .btn > span{overflow:hidden; text-overflow:ellipsis;}
-  /* narrow phones: Share drops to its icon so both buttons fit the card */
-  @media (max-width:440px){ .rc-actions .btn.slim{width:48px; padding:0;} .rc-actions .btn.slim > span{display:none;} }
+  /* narrow phones: the two buttons stack, so Share keeps its words */
+  @media (max-width:440px){ .rc-actions{flex-direction:column;} .rc-actions .btn{flex:0 0 auto;} }
   .btn svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round;}
   .name-form{display:flex; gap:8px;}
   .name-form input{flex:1; min-width:0; height:48px; padding:0 14px; border:2px solid var(--rule); border-radius:12px;
@@ -265,6 +286,7 @@
     .t-path .pw-slots{gap:5px;} .t-path .pw-slots i{width:32px; height:36px;} .t-path .pw-rail{width:222px;}
     .t-path .pw-marble{margin-left:calc(50% - 108px);}
     .report{padding:16px 14px 14px;}
+    .duel{padding:16px 14px;} .duel-sides .sky{--sq:16px;} .duel-sides .sky .mark{width:17px; height:17px;}
     .rc-label{display:none;}
     .b-grades i{width:10px; height:10px;}
     .b-row{gap:8px; padding:8px;}
@@ -287,6 +309,7 @@
   <p class="pitch"><b>Six word puzzles, forged fresh every day.</b> Play in your browser. No app, no sign-up.</p>
 
   <main class="wrap">
+    <section class="duel" id="duel" aria-label="Your friend's challenge" hidden></section>
     <section class="hero" id="hero" aria-label="Today's featured puzzle"></section>
     <section class="report" id="report" aria-label="Today's report card"></section>
 
@@ -493,9 +516,92 @@
     return WG.fetchBoard(WG.today()).then(function (rows) { today_rows = rows; renderReport(); }, noop);
   }
 
+  /* ===== The skyline =====
+     What gets shared: one tower per game, up to five squares tall by grade, in
+     rainbow order. A game not played leaves a gap in the sky, and six A+ make a
+     solid rainbow. The score is simply the squares lit.
+     The link carries the towers (/?vs=1216-t5p1f4-ab12: month and day, a letter
+     and a height per game, and the start of the sharer's player id, so opening
+     your own link doesn't set you against yourself). */
+  var shareIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  // k: the game's letter in the link (never reuse one)
+  var TOWERS = [
+    { id: "tumbler", k: "b", sq: "🟥" }, { id: "fulcrum", k: "f", sq: "🟧" }, { id: "typeset", k: "t", sq: "🟨" },
+    { id: "cascade", k: "c", sq: "🟩" }, { id: "currents", k: "u", sq: "🟦" }, { id: "pathword", k: "p", sq: "🟪" }
+  ];
+  var FLOORS = 5, FULL = TOWERS.length * FLOORS, HEIGHT = { "A+": 5, A: 4, B: 3, C: 2, D: 1, "✓": 3 };
+  var SITE = "https://akashramsankar.github.io/", DUEL_KEY = "workshop_duel";
+  var mmdd = function (d) { return pad(d.getMonth() + 1) + pad(d.getDate()); };
+
+  // {game: height}, for the player's own card
+  function myTowers() {
+    var h = {};
+    WG.card().rows.forEach(function (r) { if (r.done) h[r.id] = HEIGHT[r.grade] || 3; });
+    return h;
+  }
+  var lit = function (h) { return TOWERS.reduce(function (n, t) { return n + (h[t.id] || 0); }, 0); };
+  function skyRows(h) {
+    var rows = [];
+    for (var f = FLOORS; f > 0; f--) rows.push(TOWERS.map(function (t) { return (h[t.id] || 0) >= f ? t.sq : "⬛"; }));
+    return rows;
+  }
+  // The same squares on the page, with each game's icon under its tower.
+  function skyHTML(h) {
+    return '<div class="sky" style="--n:' + TOWERS.length + '">' +
+      skyRows(h).map(function (r) { return r.map(function (x) { return '<i aria-hidden="true">' + x + "</i>"; }).join(""); }).join("") +
+      TOWERS.map(function (t) {
+        var g = GBY[t.id];
+        return '<a href="' + g.url + '"' + gvar(g) + ' title="' + g.name + '" aria-label="' + g.name + ": " + (h[t.id] || 0) + " of " + FLOORS + '">' + mark(g) + "</a>";
+      }).join("") + "</div>";
+  }
+  function shareText() {
+    var h = myTowers(), n = lit(h);
+    return "Wordsmithy " + today.toLocaleDateString(undefined, { day: "numeric", month: "short" }) + " · " + n + "/" + FULL + (n === FULL ? " 🌈" : "") + "\n\n" +
+      skyRows(h).map(function (r) { return r.join(""); }).join("\n") + "\n\n" +
+      SITE + "?vs=" + mmdd(today) + "-" + TOWERS.map(function (t) { return h[t.id] ? t.k + h[t.id] : ""; }).join("") + "-" + WG.pid().slice(0, 4);
+  }
+
+  function parseChallenge() {
+    var m = /^(\d{4})-((?:[a-z][1-5])+)-([a-z0-9]{4})$/.exec(q.get("vs") || ""), h = {};
+    if (!m) return null;
+    TOWERS.forEach(function (t) { var x = new RegExp(t.k + "(\\d)").exec(m[2]); if (x) h[t.id] = +x[1]; });
+    return lit(h) ? { day: m[1], h: h, from: m[3] } : null;
+  }
+  // From the link, or kept from earlier today so it's still here between games.
+  var duel = null;
+  if (WG) {
+    duel = parseChallenge();
+    if (duel && duel.from === WG.pid().slice(0, 4)) duel = null;
+    if (duel && duel.day === mmdd(today)) {
+      duel.d = WG.today();
+      try { localStorage.setItem(DUEL_KEY, JSON.stringify(duel)); } catch (e) {}
+    }
+    if (!duel) { duel = read(DUEL_KEY); if (!duel || duel.d !== WG.today() || !duel.h) duel = null; }
+    if (q.has("vs")) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
+  }
+  function renderDuel() {
+    var el = $("duel");
+    el.hidden = !duel;
+    if (!duel) return;
+    var them = lit(duel.h), h = myTowers(), me = lit(h), left = TOWERS.filter(function (t) { return !h[t.id]; }).length, head, line;
+    if (!duel.d) {   // an older link, or a friend a day away
+      el.innerHTML = '<div><span class="label">Your friend’s skyline</span><h2>' + them + "/" + FULL + " on another day</h2></div>" + skyHTML(duel.h) +
+        "<p>Those puzzles are gone. Play today’s and build your own.</p>";
+      return;
+    }
+    if (me > them) { head = "You’re ahead, " + me + " to " + them; line = left ? "Keep building: " + left + " more to play." : "Your skyline’s finished. Send it back."; }
+    else if (!me) { head = "Can you beat " + them + "/" + FULL + "?"; line = "Every puzzle you solve builds a tower. Solve it better, build it taller."; }
+    else if (left) { head = me === them ? "Level at " + me : (them - me) + " behind your friend"; line = left + " more puzzle" + (left === 1 ? "" : "s") + " to build with."; }
+    else { head = me === them ? "A tie at " + me : "Your friend wins, " + them + " to " + me; line = "New puzzles at midnight."; }
+    el.innerHTML = "<div><h2>" + head + "</h2></div>" +
+      '<div class="duel-sides"><div><span class="label">Friend · ' + them + "</span>" + skyHTML(duel.h) + '</div><div><span class="label">You · ' + me + "</span>" + skyHTML(h) + "</div></div><p>" + line + "</p>" +
+      (me && !left ? '<button class="btn primary" style="flex:none" type="button" data-share>' + shareIcon + "<span>Share my skyline</span></button>" : "");
+  }
+
   function renderReport() {
     var el = $("report");
     if (!WG) { el.hidden = true; return; }
+    renderDuel();
     var c = WG.card(), name = WG.getName(), extra = "", status;
     if (!c.qualified) {
       status = c.done
@@ -516,6 +622,7 @@
       '<div class="rc-head"><div><span class="label">Report card</span><h3>' + dayLabel(today) + "</h3></div>" +
         '<div class="rc-stamp' + (c.done ? "" : " empty") + '" role="img" aria-label="' +
           (c.done ? "Overall grade " + c.grade : "No grade yet") + '">' + (c.done ? c.grade : "?") + "</div></div>" +
+      (c.done ? skyHTML(myTowers()) : "") +
       (c.done ? '<ol class="rc-rows">' + rows.map(function (r) {
         var g = GBY[r.id];
         return '<li class="rc-row' + (r.done ? "" : " todo") + '"><a href="' + g.url + '"' + gvar(g) + ">" + mark(g) +
@@ -524,8 +631,9 @@
           '<span class="rc-grade">' + (r.done ? r.grade : "Play") + "</span></a></li>";
       }).join("") + "</ol>" : "") +
       '<div class="rc-status">' + pipsFor(c) + status + "</div>" + extra +
-      '<div class="rc-actions"><button class="btn primary" type="button" data-board><span>Overall leaderboard</span></button>' +
-        (c.done ? '<button class="btn slim" type="button" data-share aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>' : "") +
+      '<div class="rc-actions">' +
+        (c.done ? '<button class="btn primary" type="button" data-share>' + shareIcon + "<span>Share my skyline</span></button>" : "") +
+        '<button class="btn' + (c.done ? "" : " primary") + '" type="button" data-board><span>' + (c.done ? "Leaderboard" : "Overall leaderboard") + "</span></button>" +
       "</div>";
   }
 
@@ -589,15 +697,17 @@
   function closeBoard() { $("boardSheet").classList.remove("show"); }
 
   function shareCard(btn) {
-    var c = WG.card(), lines = ["Wordsmithy · " + dayLabel(today), "Report card: " + c.grade + " · " + pts(c)];
-    c.rows.forEach(function (r) {
-      if (r.done) lines.push(r.name + " " + r.grade + (r.label && r.label !== "Solved" ? " (" + r.label + ")" : ""));
-    });
-    lines.push("https://akashramsankar.github.io/");
-    var text = lines.join("\n");
-    var copied = function () { var t = btn.lastChild.textContent; btn.lastChild.textContent = "Copied"; setTimeout(function () { btn.lastChild.textContent = t; }, 1500); };
-    if (navigator.share) navigator.share({ text: text }).catch(noop);
-    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(copied, noop);
+    var text = shareText();
+    var say = function (m) {
+      var el = btn.lastChild, t = btn.dataset.t || (btn.dataset.t = el.textContent);
+      el.textContent = m; setTimeout(function () { el.textContent = t; }, 1500);
+    };
+    var copy = function () {
+      if (!navigator.clipboard) return say("Couldn’t copy");
+      navigator.clipboard.writeText(text).then(function () { say("Copied!"); }, function () { say("Couldn’t copy"); });
+    };
+    if (navigator.share) navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+    else copy();
   }
 
   document.addEventListener("click", function (e) {
