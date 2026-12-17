@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#14130F" media="(prefers-color-scheme: dark)" />
 <title>Wordsmithy · Free daily word puzzles</title>
-<meta name="description" content="Wordsmithy: six free daily word puzzles (Typeset, Pathword, Cascade, Fulcrum, Currents and Tumbler) with a daily report card and an overall leaderboard. No app, no sign-up." />
+<meta name="description" content="Wordsmithy: seven free daily puzzles (Typeset, Pathword, Cascade, Fulcrum, Currents, Tether and Tumbler) with a daily report card and an overall leaderboard. No app, no sign-up." />
 <meta property="og:title" content="Wordsmithy · Free daily word puzzles" />
-<meta property="og:description" content="Six word puzzles, forged fresh every day. Play three to make the overall leaderboard." />
+<meta property="og:description" content="Seven puzzles, forged fresh every day. Play three to make the overall leaderboard." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://akashramsankar.github.io/" />
 <meta property="og:image" content="https://akashramsankar.github.io/share.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Wordsmithy: six free daily word puzzles. Build your skyline." />
+<meta property="og:image:alt" content="Wordsmithy: seven free daily puzzles. Build your skyline." />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='%23FFFDF8' stroke='%2317140F' stroke-width='5'/%3E%3Crect x='12' y='14' width='12' height='16' rx='3' fill='%23FFC83D'/%3E%3Crect x='26' y='14' width='12' height='16' rx='3' fill='%23A78BFA'/%3E%3Crect x='40' y='14' width='12' height='16' rx='3' fill='%232EC4B6'/%3E%3Crect x='12' y='34' width='12' height='16' rx='3' fill='%23B8E04A'/%3E%3Crect x='26' y='34' width='12' height='16' rx='3' fill='%236E9BFF'/%3E%3Crect x='40' y='34' width='12' height='16' rx='3' fill='%23FF7AB6'/%3E%3C/svg%3E" />
 <script>
@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 <style>
-  /* The workshop look, as in the six games: thick ink outlines, hard offset
+  /* The workshop look, as in the seven games: thick ink outlines, hard offset
      shadows, flat colour. Each game keeps its own colour here too. */
   :root{
     --k-ink:#17140F; --k-paper:#FFFDF8;
@@ -163,11 +163,11 @@
   .duel-sides .label{display:block; margin-bottom:7px; text-align:center;}
 
   /* The skyline: a tower per game, drawn with the same squares that get shared */
-  .sky{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); width:100%; max-width:190px; margin:0 auto; text-align:center;}
+  .sky{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); width:100%; max-width:220px; margin:0 auto; text-align:center;}
   .sky i{font-style:normal; font-size:clamp(15px,var(--sq,26px),30px); line-height:1.16;}
   .sky a{display:flex; justify-content:center; padding:7px 0 4px;}
   .sky .mark{width:24px; height:24px; border-width:1.5px; border-radius:7px; box-shadow:none;}
-  .duel-sides .sky{--sq:20px; max-width:150px;}
+  .duel-sides .sky{--sq:20px; max-width:175px;}
   .duel-sides .sky .mark{width:20px; height:20px; border-radius:6px;}
 
   /* ===== today's report card ===== */
@@ -260,6 +260,8 @@
   .game-card:active{transform:translate(3px,3px); box-shadow:none;}
   .gc-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
   .gc-title{font-weight:800; font-size:1.1rem; line-height:1.2;}
+  .gc-new{display:inline-block; vertical-align:2px; margin-left:4px; font-size:.62rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    padding:2px 7px; border-radius:999px; background:var(--g); color:#17140F; border:1.5px solid var(--k-ink);}
   .gc-desc{font-size:.84rem; color:var(--ink-muted); line-height:1.3;}
   .gc-side{flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:5px; text-align:right;}
   .gc-play{display:inline-flex; align-items:center; gap:2px; font-family:var(--font-label); font-size:.72rem; font-weight:700; letter-spacing:.04em; white-space:nowrap;}
@@ -306,7 +308,7 @@
     </button>
   </header>
 
-  <p class="pitch"><b>Six word puzzles, forged fresh every day.</b> Play in your browser. No app, no sign-up.</p>
+  <p class="pitch"><b>Seven puzzles, forged fresh every day.</b> Play in your browser. No app, no sign-up.</p>
 
   <main class="wrap">
     <section class="duel" id="duel" aria-label="Your friend's challenge" hidden></section>
@@ -356,7 +358,7 @@
     var n = new Date();
     return Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(y, m, d)) / DAY);
   };
-  // Typeset, Currents, Cascade, Fulcrum and Pathword share one stats shape: {currentStreak, lastWonDay}.
+  // Typeset, Currents, Cascade, Fulcrum, Pathword and Tether share one stats shape: {currentStreak, lastWonDay}.
   var fromStats = function (key, day) {
     var s = read(key) || {};
     var last = typeof s.lastWonDay === "number" ? s.lastWonDay : -999;
@@ -371,7 +373,8 @@
     currents: '<path d="M14 14H38V38H14" fill="none" stroke="#17140F" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 14H38V38H14" fill="none" stroke="#FFC83D" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="7.5" y="7.5" width="13" height="13" rx="3" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="31.5" y="7.5" width="13" height="13" rx="3" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="31.5" y="31.5" width="13" height="13" rx="3" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="7.5" y="31.5" width="13" height="13" rx="3" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/>',
     cascade: '<rect x="8" y="7" width="13" height="13" rx="2.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="27" y="15" width="13" height="13" rx="2.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><circle cx="26" cy="33" r="3.4" fill="none" stroke="#17140F" stroke-width="2.6"/><path d="M16.5 36h19l3.2 10.5H13.3z" fill="#17140F" stroke="#17140F" stroke-width="2" stroke-linejoin="round"/>',
     fulcrum: '<g transform="rotate(-14 26 26)"><rect x="5" y="25" width="42" height="4.8" rx="2.4" fill="#17140F"/><rect x="8.5" y="12.5" width="12.5" height="12.5" rx="2.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="32" y="17" width="8" height="8" rx="2" fill="#17140F"/></g><path d="M26 30.5L35 46H17z" fill="#FFFDF8" stroke="#17140F" stroke-width="2.8" stroke-linejoin="round"/>',
-    pathword: '<path d="M21 17V31H36V43" fill="none" stroke="#17140F" stroke-width="2.2" stroke-dasharray="2.4 3" stroke-linecap="round"/><path d="M6 26H14.5M27.5 26H46M6 38H29.5M42.5 38H46" stroke="#17140F" stroke-width="4.6" stroke-linecap="round"/><circle cx="21" cy="11" r="6.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.8"/>'
+    pathword: '<path d="M21 17V31H36V43" fill="none" stroke="#17140F" stroke-width="2.2" stroke-dasharray="2.4 3" stroke-linecap="round"/><path d="M6 26H14.5M27.5 26H46M6 38H29.5M42.5 38H46" stroke="#17140F" stroke-width="4.6" stroke-linecap="round"/><circle cx="21" cy="11" r="6.6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.8"/>',
+    tether: '<path d="M14 15.5H38M14 20.5H38" stroke="#17140F" stroke-width="2.6" stroke-linecap="round"/><path d="M12 18V38" stroke="#17140F" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18" r="7" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/><rect x="33" y="11" width="13" height="13" rx="3" fill="#17140F"/><circle cx="12" cy="39" r="6" fill="#FFFDF8" stroke="#17140F" stroke-width="2.6"/>'
   };
 
   // Each game's intro block, as it opens on the game's own Today screen.
@@ -390,6 +393,8 @@
       teaser: '<div class="teaser t-well"><i>D</i><i class="v">E</i><i>S</i><i>L</i><i class="v">A</i><i class="v">O</i><i>R</i><i class="st"></i><i class="v">I</i><i>N</i><i>S</i><i class="v">E</i><i>R</i><i>T</i><i class="v">E</i><i class="wt"></i><i>L</i><i class="wt"></i><i>C</i><i class="wt"></i></div>' },
     fulcrum: { title: "Today’s beam", diff: "Level it",
       teaser: '<svg class="teaser t-beam" width="126" height="86" viewBox="0 0 126 86" aria-hidden="true"><g transform="rotate(-12 63 44)"><rect x="4" y="40" width="118" height="8" rx="4" fill="currentColor"/><rect x="10" y="15" width="24" height="24" rx="5" style="fill:var(--card)" stroke="currentColor" stroke-width="2"/><rect x="40" y="19" width="20" height="20" rx="5" style="fill:var(--card)" stroke="currentColor" stroke-width="2"/></g><polygon points="63,48 80,80 46,80" style="fill:var(--g)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>' },
+    tether: { title: "Today’s network", diff: "7×7 grid",
+      teaser: '<svg class="teaser t-beam" width="126" height="86" viewBox="0 0 126 86" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M28 15H96M28 21H96"/><path d="M22 24V62"/><path d="M31 68H95"/><path d="M104 27V59"/></g><g stroke="currentColor" stroke-width="2"><circle cx="22" cy="18" r="11" style="fill:var(--g)"/><rect x="93" y="7" width="22" height="22" rx="5" style="fill:var(--card)"/><circle cx="22" cy="68" r="11" style="fill:var(--g)"/><rect x="93" y="57" width="22" height="22" rx="5" style="fill:var(--card)"/></g><g fill="currentColor" font-family="inherit" font-weight="800" font-size="13" text-anchor="middle"><text x="22" y="22.5">3</text><text x="104" y="22.5">3</text><text x="22" y="72.5">2</text><text x="104" y="72.5">2</text></g></svg>' },
     pathword: { title: "Today’s word", diff: "6 shelves", stack: true,
       teaser: '<div class="teaser t-path"><i class="pw-marble"></i><span class="pw-slots"><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="pw-rail"></i></div>' }
   };
@@ -404,6 +409,10 @@
       short: "Drop a marble through shelves of letters to find the hidden word.",
       long: "Drop a marble through six shelves of letters. Wrong tiles tip the shelf toward the hidden word.",
       state: function () { var d = dayFrom(2026, 10, 11); return Object.assign({ num: d + 1 }, fromStats("pathword_stats_v1", d)); } },
+    { id: "tether", name: "Tether", color: "#FF9A52", tint: "#FFE4D1", url: "/tether/", isNew: true,
+      short: "Join the nodes into one network. Warm and cool colours decide which links are allowed.",
+      long: "Join every numbered node with straight tethers into one network. Warm and cool colours decide which pairs can link.",
+      state: function () { var d = dayUTC(2026, 11, 17); return Object.assign({ num: d + 1 }, fromStats("tether_stats", d)); } },
     { id: "cascade", name: "Cascade", color: "#2EC4B6", tint: "#CFF2EC", url: "/Cascade/",
       short: "Vowels rise, consonants sink. Spell words to drop the weights.",
       long: "Vowels rise, consonants sink. Spell words to lighten the columns and drop all three weights.",
@@ -451,7 +460,8 @@
   var f = featured, fs = f.st;
   var tag = fs.solved ? '<span class="tag">Solved ✓</span>'
           : (fromVideo && f.id === want) ? '<span class="tag">From the video</span>'
-          : fs.streak ? '<span class="tag">' + flame + fs.streak + "-day streak</span>" : "";
+          : fs.streak ? '<span class="tag">' + flame + fs.streak + "-day streak</span>"
+          : f.isNew ? '<span class="tag">New</span>' : "";
   // The featured game's intro block, as the game itself opens: number and date,
   // the game, today's teaser, then Play.
   var intro = INTRO[f.id];
@@ -476,7 +486,7 @@
              : '<span class="gc-play">' + (s.num ? "#" + s.num : "Play") + chev + "</span>";
     if (s.streak) side += '<span class="gc-streak">' + flame + s.streak + "</span>";
     return '<a class="game-card" href="' + g.url + '"' + gvar(g) + ">" + mark(g) +
-      '<span class="gc-body"><span class="gc-title">' + g.name + '</span><span class="gc-desc">' + g.short + "</span></span>" +
+      '<span class="gc-body"><span class="gc-title">' + g.name + (g.isNew ? ' <span class="gc-new">New</span>' : "") + '</span><span class="gc-desc">' + g.short + "</span></span>" +
       '<span class="gc-side">' + side + "</span></a>";
   }).join("");
 
@@ -518,7 +528,7 @@
 
   /* ===== The skyline =====
      What gets shared: one tower per game, up to five squares tall by grade, in
-     rainbow order. A game not played leaves a gap in the sky, and six A+ make a
+     rainbow order. A game not played leaves a gap in the sky, and seven A+ make a
      solid rainbow. The score is simply the squares lit.
      The link carries the towers (/?vs=1216-t5p1f4-ab12: month and day, a letter
      and a height per game, and the start of the sharer's player id, so opening
@@ -527,7 +537,8 @@
   // k: the game's letter in the link (never reuse one)
   var TOWERS = [
     { id: "tumbler", k: "b", sq: "🟥" }, { id: "fulcrum", k: "f", sq: "🟧" }, { id: "typeset", k: "t", sq: "🟨" },
-    { id: "cascade", k: "c", sq: "🟩" }, { id: "currents", k: "u", sq: "🟦" }, { id: "pathword", k: "p", sq: "🟪" }
+    { id: "cascade", k: "c", sq: "🟩" }, { id: "currents", k: "u", sq: "🟦" }, { id: "pathword", k: "p", sq: "🟪" },
+    { id: "tether", k: "e", sq: "🟫" }
   ];
   var FLOORS = 5, FULL = TOWERS.length * FLOORS, HEIGHT = { "A+": 5, A: 4, B: 3, C: 2, D: 1, "✓": 3 };
   var SITE = "https://akashramsankar.github.io/", DUEL_KEY = "workshop_duel";
@@ -611,7 +622,7 @@
       var mine = myRank();
       status = "<span><b>" + (mine ? "You’re #" + mine.rank + " of " + today_rows.length + " on today’s overall leaderboard."
                                    : "You’re on today’s overall leaderboard.") + "</b> " + pts(c) +
-        (c.done < GAMES.length ? ", and every puzzle you add raises it." : ". All six done!") + "</span>";
+        (c.done < GAMES.length ? ", and every puzzle you add raises it." : ". All seven done!") + "</span>";
     } else {
       status = "<span><b>You made today’s overall leaderboard!</b> Pick a name to take your spot.</span>";
       extra = nameForm("Join");
